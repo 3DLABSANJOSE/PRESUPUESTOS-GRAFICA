@@ -72,6 +72,8 @@
             display: flex;
             align-items: center;
             gap: 12px;
+            flex: 1 1 420px;
+            min-width: 0;
         }
 
         .logo {
@@ -81,6 +83,7 @@
             border-radius: 50%;
             border: 2px solid #1a252f;
             background-color: transparent;
+            flex-shrink: 0;
         }
 
         .brand-info h1 {
@@ -132,6 +135,7 @@
             flex-direction: column;
             gap: 6px;
             flex: 1;
+            min-width: 0;
         }
 
         .meta-info strong {
@@ -168,6 +172,7 @@
             text-align: left;
             font-size: 12.5px;
             vertical-align: middle;
+            overflow-wrap: anywhere;
         }
 
         th {
@@ -237,8 +242,7 @@
         }
 
         .validity-box {
-            flex: 1;
-            min-width: 240px;
+            flex: 1 1 240px;
             font-size: 12.5px;
             color: #555;
             background: #f8f9fa;
@@ -322,16 +326,32 @@
             flex-wrap: wrap;
         }
 
+        .footer-left, .footer-right {
+            flex: 1 1 220px;
+            min-width: 0;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .footer-right {
+            text-align: right;
+        }
+
         .btn-action {
             background: #1a252f;
             color: white;
             border: none;
-            padding: 12px 24px;
+            padding: 12px 22px;
             border-radius: 5px;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-whatsapp {
+            background: #25d366;
+            color: #0e2416;
         }
 
         .btn-new {
@@ -341,8 +361,12 @@
         }
 
         .bottom-action-bar {
-            text-align: center;
-            margin-top: 18px;
+            max-width: 800px;
+            margin: 18px auto 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
         /* Estilos limpios solo al exportar a PDF */
@@ -354,9 +378,9 @@
             box-shadow: none !important;
             border: none !important;
             border-radius: 0 !important;
-            width: 760px !important;
-            max-width: 760px !important;
-            padding: 12px 14px !important;
+            width: 720px !important;
+            max-width: 720px !important;
+            padding: 8px 10px !important;
             gap: 10px !important;
         }
 
@@ -469,7 +493,7 @@
                 <strong>PLANETA DISEÑO &amp; 3D LAB</strong><br>
                 Dirección: San José - Entre Ríos
             </div>
-            <div style="text-align: right;">
+            <div class="footer-right">
                 <strong>Contacto:</strong><br>
                 Email: pabolberdala@gmail.com<br>
                 Celular: 3447553959
@@ -478,7 +502,8 @@
     </div>
 
     <div class="bottom-action-bar">
-        <button class="btn-action" onclick="generarPDF()">Guardar PDF</button>
+        <button class="btn-action" onclick="generarPDF(false)">Guardar PDF</button>
+        <button class="btn-action btn-whatsapp" onclick="generarPDF(true)">Guardar PDF y WhatsApp</button>
     </div>
 
 <script>
@@ -549,6 +574,24 @@
         document.getElementById('lblTotal').innerText = '$' + subtotalGeneral.toFixed(2);
     }
 
+    function armarTextoWhatsApp(nombreArchivo) {
+        const cliente = document.getElementById('nombreCliente').value.trim() || 'Cliente';
+        const fecha = document.getElementById('fechaPresupuesto').value || '-';
+        const total = document.getElementById('lblTotal').innerText;
+
+        let texto = `*PLANETA DISEÑO & 3D LAB*\n`;
+        texto += `Presupuesto para *${cliente}* (${fecha})\n`;
+        texto += `Total: *${total}*\n`;
+        texto += `Archivo generado: ${nombreArchivo}\n`;
+        texto += `(Adjuntá el PDF descargado en este chat)`;
+        return texto;
+    }
+
+    function abrirWhatsApp(nombreArchivo) {
+        const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(armarTextoWhatsApp(nombreArchivo))}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
     function clonarParaPDF(origen) {
         const clon = origen.cloneNode(true);
         clon.classList.add('pdf-export');
@@ -562,7 +605,7 @@
         return clon;
     }
 
-    function generarPDF() {
+    function generarPDF(irAWhatsApp = false) {
         const origen = document.getElementById('pdf-content');
         const clon = clonarParaPDF(origen);
 
@@ -570,6 +613,7 @@
         host.style.position = 'fixed';
         host.style.left = '-99999px';
         host.style.top = '0';
+        host.style.width = '740px';
         host.appendChild(clon);
         document.body.appendChild(host);
 
@@ -578,7 +622,7 @@
         const nombreArchivo = `Presupuesto_Combinado_${nombreSeguro}.pdf`;
 
         const opt = {
-            margin: [6, 6, 6, 6],
+            margin: [5, 5, 5, 5],
             filename: nombreArchivo,
             image: { type: 'jpeg', quality: 0.96 },
             html2canvas: {
@@ -599,6 +643,13 @@
             if (host.parentNode) host.parentNode.removeChild(host);
         };
 
+        const finalizar = () => {
+            limpiar();
+            if (irAWhatsApp) {
+                abrirWhatsApp(nombreArchivo);
+            }
+        };
+
         if (esFileLocal) {
             worker.outputPdf('datauristring').then((pdfDataUri) => {
                 const link = document.createElement('a');
@@ -607,13 +658,13 @@
                 document.body.appendChild(link);
                 link.click();
                 document.body.removeChild(link);
-                limpiar();
+                finalizar();
             }).catch((err) => {
                 limpiar();
                 alert('Error al generar el PDF: ' + err);
             });
         } else {
-            worker.save().then(limpiar).catch((err) => {
+            worker.save().then(finalizar).catch((err) => {
                 limpiar();
                 alert('Error al generar el PDF: ' + err);
             });
@@ -622,4 +673,4 @@
 </script>
 
 </body>
-</html>>
+</html>
