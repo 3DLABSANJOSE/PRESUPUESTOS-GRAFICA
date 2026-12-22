@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Presupuesto - Planeta Diseño & 3D LAB</title>
-    <!-- Librería externa para generar PDF en móviles -->
+    <title>Presupuesto - Planeta Diseño &amp; 3D LAB</title>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap');    
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap');
+
         * {
             box-sizing: border-box;
             margin: 0;
@@ -25,22 +25,20 @@
             max-width: 800px;
             background: #ffffff;
             margin: 0 auto;
-            padding: 30px 30px 25px 30px;
+            padding: 26px 28px 22px 28px;
             border-radius: 8px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.08);
             position: relative;
             border: 1px solid #e1e4e8;
             overflow: hidden;
-            min-height: 1050px;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
+            gap: 16px;
         }
 
         .watermark {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
             width: 100%;
             height: 100%;
             opacity: 0.06;
@@ -49,14 +47,15 @@
             object-fit: cover;
         }
 
-        .top-action-bar, .header, .meta-info, .table-responsive, .btn-add, .bottom-section, .notes-section, .footer, .bottom-action-bar {
+        .container > *:not(.watermark) {
             position: relative;
             z-index: 1;
         }
 
         .top-action-bar {
+            max-width: 800px;
+            margin: 0 auto 12px auto;
             text-align: right;
-            margin-bottom: 15px;
         }
 
         .header {
@@ -64,8 +63,7 @@
             justify-content: space-between;
             align-items: center;
             border-bottom: 3px solid #1a252f;
-            padding-bottom: 22px;
-            margin-bottom: 22px;
+            padding-bottom: 18px;
             gap: 15px;
             flex-wrap: wrap;
         }
@@ -103,10 +101,6 @@
             line-height: 1.3;
         }
 
-        .invoice-details {
-            text-align: right;
-        }
-
         .invoice-type {
             display: inline-flex;
             align-items: center;
@@ -125,10 +119,9 @@
         .meta-info {
             display: flex;
             justify-content: space-between;
-            margin-bottom: 22px;
             font-size: 13px;
             background: #f8f9fa;
-            padding: 18px;
+            padding: 16px;
             border-radius: 6px;
             border: 1px solid #e1e4e8;
             gap: 15px;
@@ -150,7 +143,7 @@
         .meta-info input {
             border: 1px solid #ced4da;
             background: #ffffff;
-            padding: 9px;
+            padding: 8px;
             border-radius: 4px;
             font-family: 'Montserrat', sans-serif;
             font-size: 13px;
@@ -161,20 +154,19 @@
         .table-responsive {
             width: 100%;
             overflow-x: auto;
-            margin-bottom: 15px;
         }
 
         table {
             width: 100%;
             border-collapse: collapse;
-            min-width: 600px;
+            table-layout: fixed;
         }
 
         th, td {
             border: 1px solid #dee2e6;
-            padding: 12px 10px;
+            padding: 10px 8px;
             text-align: left;
-            font-size: 13px;
+            font-size: 12.5px;
             vertical-align: middle;
         }
 
@@ -191,38 +183,33 @@
             border: 1px solid #ced4da;
             background: #ffffff;
             font-family: 'Montserrat', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             outline: none;
             color: #333;
-            padding: 8px;
+            padding: 7px;
             border-radius: 4px;
         }
 
         .editable-desc {
             width: 100%;
-            min-height: 34px;
+            min-height: 32px;
             outline: none;
             font-family: 'Montserrat', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #333;
             word-break: break-word;
             white-space: pre-wrap;
             background: #ffffff;
             border: 1px solid #ced4da;
-            padding: 8px;
+            padding: 7px;
             border-radius: 4px;
         }
 
-        .editable-desc:focus, .editable-notes:focus, td input:focus {
-            background: #fff;
-            border-color: #1a252f;
-        }
-
-        .col-cant { width: 12%; text-align: center; }
-        .col-desc { width: 43%; }
+        .col-cant { width: 11%; text-align: center; }
+        .col-desc { width: 42%; }
         .col-precio { width: 18%; text-align: right; }
-        .col-sub { width: 18%; text-align: right; font-weight: 600; }
-        .col-accion { width: 9%; text-align: center; }
+        .col-sub { width: 19%; text-align: right; font-weight: 600; }
+        .col-accion { width: 10%; text-align: center; }
 
         .btn-add, .btn-delete {
             background: #27ae60;
@@ -233,7 +220,7 @@
             cursor: pointer;
             font-weight: 600;
             font-size: 12px;
-            transition: background 0.2s;
+            width: fit-content;
         }
 
         .btn-delete {
@@ -241,33 +228,27 @@
             padding: 7px 10px;
         }
 
-        .btn-add:hover { background: #219653; }
-        .btn-delete:hover { background: #962d22; }
-
         .bottom-section {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
-            margin-bottom: 22px;
             gap: 20px;
             flex-wrap: wrap;
         }
 
         .validity-box {
             flex: 1;
-            min-width: 250px;
-            font-size: 13px;
+            min-width: 240px;
+            font-size: 12.5px;
             color: #555;
             background: #f8f9fa;
             border: 1px solid #e1e4e8;
-            padding: 15px;
+            padding: 14px;
             border-radius: 6px;
             line-height: 1.5;
         }
 
-        .validity-box strong {
-            color: #1a252f;
-        }
+        .validity-box strong { color: #1a252f; }
 
         .totals-box {
             width: 100%;
@@ -275,14 +256,14 @@
             border: 1px solid #e1e4e8;
             background: #f8f9fa;
             border-radius: 6px;
-            padding: 15px;
+            padding: 14px;
             margin-left: auto;
         }
 
         .total-row {
             display: flex;
             justify-content: space-between;
-            padding: 7px 0;
+            padding: 6px 0;
             font-size: 13px;
             font-weight: 600;
             color: #555;
@@ -290,18 +271,17 @@
 
         .total-row.final {
             border-top: 2px solid #1a252f;
-            margin-top: 8px;
-            padding-top: 12px;
-            font-size: 16px;
+            margin-top: 6px;
+            padding-top: 10px;
+            font-size: 15.5px;
             font-weight: 900;
             color: #1a252f;
         }
 
         .notes-section {
-            margin-bottom: 22px;
             background: #f8f9fa;
             border: 1px solid #e1e4e8;
-            padding: 15px;
+            padding: 14px;
             border-radius: 6px;
         }
 
@@ -316,23 +296,23 @@
 
         .editable-notes {
             width: 100%;
-            min-height: 80px;
+            min-height: 70px;
             outline: none;
             font-family: 'Montserrat', sans-serif;
-            font-size: 13px;
+            font-size: 12.5px;
             color: #333;
             word-break: break-word;
             white-space: pre-wrap;
             background: #ffffff;
             border: 1px solid #ced4da;
-            padding: 10px;
+            padding: 9px;
             border-radius: 4px;
             line-height: 1.5;
         }
 
         .footer {
             border-top: 1px solid #e1e4e8;
-            padding-top: 18px;
+            padding-top: 14px;
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -340,10 +320,6 @@
             color: #666;
             gap: 15px;
             flex-wrap: wrap;
-        }
-
-        .footer-left {
-            line-height: 1.6;
         }
 
         .btn-action {
@@ -356,12 +332,6 @@
             font-weight: 600;
             cursor: pointer;
             font-family: 'Montserrat', sans-serif;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            transition: background 0.2s;
-        }
-
-        .btn-action:hover {
-            background: #2c3e50;
         }
 
         .btn-new {
@@ -369,14 +339,40 @@
             padding: 10px 18px;
             font-size: 13px;
         }
-        .btn-new:hover {
-            background: #1f618d;
-        }
 
         .bottom-action-bar {
             text-align: center;
-            margin-top: 20px;
+            margin-top: 18px;
         }
+
+        /* Estilos limpios solo al exportar a PDF */
+        .pdf-export .no-pdf {
+            display: none !important;
+        }
+
+        .pdf-export {
+            box-shadow: none !important;
+            border: none !important;
+            border-radius: 0 !important;
+            width: 760px !important;
+            max-width: 760px !important;
+            padding: 12px 14px !important;
+            gap: 10px !important;
+        }
+
+        .pdf-export input,
+        .pdf-export .editable-desc,
+        .pdf-export .editable-notes {
+            border: none !important;
+            background: transparent !important;
+            padding: 2px 4px !important;
+            box-shadow: none !important;
+        }
+
+        .pdf-export .col-cant { width: 12%; }
+        .pdf-export .col-desc { width: 47%; }
+        .pdf-export .col-precio { width: 20%; }
+        .pdf-export .col-sub { width: 21%; }
     </style>
 </head>
 <body>
@@ -385,18 +381,12 @@
         <button class="btn-action btn-new" onclick="limpiarFormulario()">+ Limpiar / Nuevo</button>
     </div>
 
-    <!-- Contenedor principal que se convertirá en PDF -->
     <div class="container" id="pdf-content">
-
-        <!-- Marca de agua posicionada -->
         <img src="marca-agua.png" alt="Marca de agua" class="watermark">
 
-        <!-- Encabezado con ambos logos y marcas -->
         <div class="header">
             <div class="brand-section">
-                <!-- Logo Planeta Diseño -->
                 <img src="logo.png" alt="Planeta Diseño Logo" class="logo">
-                <!-- Logo 3D LAB -->
                 <img src="logo-3dlab.png" alt="3D LAB Logo" class="logo">
                 <div class="brand-info">
                     <h1>PLANETA DISEÑO &amp; 3D LAB</h1>
@@ -409,23 +399,21 @@
             </div>
         </div>
 
-        <!-- Metadatos del cliente -->
         <div class="meta-info">
             <div>
-                <strong>Cliente:</strong> 
+                <strong>Cliente:</strong>
                 <input type="text" id="nombreCliente" placeholder="Nombre / Razón Social">
             </div>
             <div>
-                <strong>Dirección:</strong> 
+                <strong>Dirección:</strong>
                 <input type="text" id="direccionCliente" placeholder="Dirección...">
             </div>
             <div>
-                <strong>Fecha:</strong> 
+                <strong>Fecha:</strong>
                 <input type="date" id="fechaPresupuesto">
             </div>
         </div>
 
-        <!-- Tabla de ítems combinados -->
         <div class="table-responsive">
             <table>
                 <thead>
@@ -434,7 +422,7 @@
                         <th class="col-desc">Descripción (Plotter / 3D)</th>
                         <th class="col-precio">P. Unitario</th>
                         <th class="col-sub">Subtotal</th>
-                        <th class="col-accion">Acción</th>
+                        <th class="col-accion no-pdf">Acción</th>
                     </tr>
                 </thead>
                 <tbody id="itemsTable">
@@ -442,17 +430,16 @@
                         <td class="col-cant"><input type="number" value="1" min="1" oninput="calcularTotales()"></td>
                         <td class="col-desc"><div class="editable-desc" contenteditable="true" data-placeholder="Detalle del producto o servicio..."></div></td>
                         <td class="col-precio"><input type="number" value="0.00" step="0.01" min="0" oninput="calcularTotales()"></td>
-                        <td class="col-sub" style="text-align: right; padding-right: 15px;"><span class="sub-text">$0.00</span></td>
-                        <td class="col-accion"><button class="btn-delete" onclick="eliminarFila(this)">X</button></td>
+                        <td class="col-sub" style="padding-right: 12px;"><span class="sub-text">$0.00</span></td>
+                        <td class="col-accion no-pdf"><button class="btn-delete" onclick="eliminarFila(this)">X</button></td>
                     </tr>
                 </tbody>
             </table>
         </div>
 
-        <button class="btn-add" onclick="agregarFila()">+ Agregar Ítem</button>
+        <button class="btn-add no-pdf" onclick="agregarFila()">+ Agregar Ítem</button>
 
-        <!-- Totales y Validez -->
-        <div class="bottom-section" style="margin-top: 15px;">
+        <div class="bottom-section">
             <div class="validity-box">
                 <strong>Condiciones:</strong> Presupuesto válido por 10 días, transcurrido este tiempo, volver a consultar.
             </div>
@@ -472,13 +459,11 @@
             </div>
         </div>
 
-        <!-- Notas / Observaciones -->
         <div class="notes-section">
             <label for="notasPresupuesto">Notas / Observaciones:</label>
             <div class="editable-notes" contenteditable="true" id="notasPresupuesto" placeholder="Ej: Tiempos de entrega, seña, materiales, etc."></div>
         </div>
 
-        <!-- Pie de página unificado -->
         <div class="footer">
             <div class="footer-left">
                 <strong>PLANETA DISEÑO &amp; 3D LAB</strong><br>
@@ -490,10 +475,8 @@
                 Celular: 3447553959
             </div>
         </div>
-
     </div>
 
-    <!-- Botón de acción inferior -->
     <div class="bottom-action-bar">
         <button class="btn-action" onclick="generarPDF()">Guardar PDF</button>
     </div>
@@ -507,15 +490,15 @@
             document.getElementById('direccionCliente').value = '';
             document.getElementById('fechaPresupuesto').valueAsDate = new Date();
             document.getElementById('notasPresupuesto').innerText = '';
-            
+
             const tbody = document.getElementById('itemsTable');
             tbody.innerHTML = `
                 <tr>
                     <td class="col-cant"><input type="number" value="1" min="1" oninput="calcularTotales()"></td>
                     <td class="col-desc"><div class="editable-desc" contenteditable="true" data-placeholder="Detalle del producto o servicio..."></div></td>
                     <td class="col-precio"><input type="number" value="0.00" step="0.01" min="0" oninput="calcularTotales()"></td>
-                    <td class="col-sub" style="text-align: right; padding-right: 15px;"><span class="sub-text">$0.00</span></td>
-                    <td class="col-accion"><button class="btn-delete" onclick="eliminarFila(this)">X</button></td>
+                    <td class="col-sub" style="padding-right: 12px;"><span class="sub-text">$0.00</span></td>
+                    <td class="col-accion no-pdf"><button class="btn-delete" onclick="eliminarFila(this)">X</button></td>
                 </tr>
             `;
             calcularTotales();
@@ -529,8 +512,8 @@
             <td class="col-cant"><input type="number" value="1" min="1" oninput="calcularTotales()"></td>
             <td class="col-desc"><div class="editable-desc" contenteditable="true" data-placeholder="Detalle del producto o servicio..."></div></td>
             <td class="col-precio"><input type="number" value="0.00" step="0.01" min="0" oninput="calcularTotales()"></td>
-            <td class="col-sub" style="text-align: right; padding-right: 15px;"><span class="sub-text">$0.00</span></td>
-            <td class="col-accion"><button class="btn-delete" onclick="eliminarFila(this)">X</button></td>
+            <td class="col-sub" style="padding-right: 12px;"><span class="sub-text">$0.00</span></td>
+            <td class="col-accion no-pdf"><button class="btn-delete" onclick="eliminarFila(this)">X</button></td>
         `;
         tbody.appendChild(tr);
     }
@@ -546,7 +529,6 @@
     }
 
     function calcularTotales() {
-        const rows = document.querySelectorAll('#itemsTable gr'); // Corrección menor de selector abajo
         const allRows = document.querySelectorAll('#itemsTable tr');
         let subtotalGeneral = 0;
 
@@ -567,23 +549,77 @@
         document.getElementById('lblTotal').innerText = '$' + subtotalGeneral.toFixed(2);
     }
 
+    function clonarParaPDF(origen) {
+        const clon = origen.cloneNode(true);
+        clon.classList.add('pdf-export');
+
+        const inputsOrig = origen.querySelectorAll('input');
+        const inputsClon = clon.querySelectorAll('input');
+        inputsOrig.forEach((inp, i) => {
+            inputsClon[i].setAttribute('value', inp.value);
+        });
+
+        return clon;
+    }
+
     function generarPDF() {
-        const element = document.getElementById('pdf-content');
-        
-        let nombreCliente = document.getElementById('nombreCliente').value.trim();
-        let nombreArchivo = nombreCliente ? `Presupuesto_Combinado_${nombreCliente}.pdf` : 'Presupuesto_Combinado.pdf';
+        const origen = document.getElementById('pdf-content');
+        const clon = clonarParaPDF(origen);
+
+        const host = document.createElement('div');
+        host.style.position = 'fixed';
+        host.style.left = '-99999px';
+        host.style.top = '0';
+        host.appendChild(clon);
+        document.body.appendChild(host);
+
+        const rawCliente = document.getElementById('nombreCliente').value.trim() || 'Presupuesto';
+        const nombreSeguro = rawCliente.replace(/[^a-zA-Z0-9_-]+/g, '_');
+        const nombreArchivo = `Presupuesto_Combinado_${nombreSeguro}.pdf`;
 
         const opt = {
-            margin:       5,
-            filename:     nombreArchivo,
-            image:        { type: 'jpeg', quality: 0.98 },
-            html2canvas:  { scale: 2, useCORS: true },
-            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            margin: [6, 6, 6, 6],
+            filename: nombreArchivo,
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: {
+                scale: 2,
+                useCORS: true,
+                allowTaint: true,
+                logging: false,
+                scrollY: 0
+            },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
         };
 
-        html2pdf().from(element).set(opt).save();
+        const esFileLocal = window.location.protocol === 'file:';
+        const worker = html2pdf().from(clon).set(opt);
+
+        const limpiar = () => {
+            if (host.parentNode) host.parentNode.removeChild(host);
+        };
+
+        if (esFileLocal) {
+            worker.outputPdf('datauristring').then((pdfDataUri) => {
+                const link = document.createElement('a');
+                link.href = pdfDataUri;
+                link.download = nombreArchivo;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                limpiar();
+            }).catch((err) => {
+                limpiar();
+                alert('Error al generar el PDF: ' + err);
+            });
+        } else {
+            worker.save().then(limpiar).catch((err) => {
+                limpiar();
+                alert('Error al generar el PDF: ' + err);
+            });
+        }
     }
 </script>
 
 </body>
-</html>
+</html>>
